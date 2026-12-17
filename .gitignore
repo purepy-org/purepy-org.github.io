@@ -12,3 +12,5 @@ node_modules/
 /src/lib/spec
 
 /static/spec-anon.pdf
+
+.DS_Store

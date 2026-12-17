@@ -29,6 +29,19 @@ export function viteStaticCopyPyodide() {
   });
 }
 
+// Omitted from anonymised site, since the identifier resolves to the project's Bluesky account
+export function viteStaticCopyBlueskyHandle() {
+  return viteStaticCopy({
+    targets: [
+      {
+        src: "src/lib/assets/atproto-did",
+        rename: { stripBase: 3 },
+        dest: ".well-known",
+      },
+    ],
+  });
+}
+
 export default defineConfig({
   optimizeDeps: { exclude: ["pyodide"] },
   plugins: [
@@ -41,5 +54,6 @@ export default defineConfig({
       },
     }),
     viteStaticCopyPyodide(),
+    ...(process.env.ANONYMOUS ? [] : [viteStaticCopyBlueskyHandle()]),
   ],
 });
